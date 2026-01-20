@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For SONAAAAAA ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Pacifico', cursive; overflow:hidden; background:#ffd1dc; }
+
+    section { display:none; width:100vw; height:100vh; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:20px; transition: background 2s; }
+    section.active { display:flex; }
+
+    h1 { font-family:'Great Vibes', cursive; font-size:64px; color:#c2185b; }
+    h2 { font-size:26px; color:#6a1b4d; margin-bottom:20px; }
+    p { font-size:20px; margin-top:20px; }
+
+    button { padding:15px 35px; margin:10px; font-size:20px; border:none; border-radius:40px; cursor:pointer; transition: transform 0.3s ease; }
+    button:hover { transform: scale(1.1); }
+    .yes { background:#ff4d88; color:white; }
+    .no { background:#ffd6e0; }
+
+    /* Floating hearts */
+    .float {
+      position:absolute;
+      animation:floatUp 8s ease-in-out forwards;
+      pointer-events:none;
+      opacity:0.9;
+      font-size:20px;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity:1; }
+      100% { transform: translateY(-120vh) scale(1.4); opacity:0; }
+    }
+
+    /* Photo slider */
+    .slider { width:80vw; height:50vh; overflow:hidden; border-radius:25px; box-shadow:0 0 30px rgba(255,0,100,0.3); margin-top:20px; }
+    .slides { display:flex; width:400%; animation:slide 20s infinite; }
+    .slides img { width:100%; object-fit:cover; }
+    @keyframes slide { 0%{transform:translateX(0);} 25%{transform:translateX(-100%);} 50%{transform:translateX(-200%);} 75%{transform:translateX(-300%);} 100%{transform:translateX(0);} }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio id="music" loop>
+    <source src="music/romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 1 -->
+  <section id="page1" class="active">
+    <h1>Hello, SONAAAAAA ❤️</h1>
+    <p>Tap or swipe to continue</p>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2">
+    <h2>I wanted to ask you this…<br>Why I am late, but<br>can I have the permission to ask it?</h2>
+    <div>
+      <button class="yes" onclick="nextPage()">YES</button>
+      <button class="no" id="noBtn" onclick="moveNo(this)">NO</button>
+    </div>
+    <p id="msg"></p>
+  </section>
+
+  <!-- PAGE 3: Favorite Questions -->
+  <section id="page3">
+    <h2 id="qText"></h2>
+    <div id="options"></div>
+    <p id="progress"></p>
+  </section>
+
+  <!-- PAGE 4: Sweet Transition -->
+  <section id="page4">
+    <h2>So now I know your favorite things…<br>But I wanted to ask you one last question…</h2>
+    <p>Hold tight…</p>
+  </section>
+
+  <!-- PAGE 5: Final Valentine Question -->
+  <section id="page5">
+    <h2>
+      Will you be my Valentine so I can serve you your favorite meal? ❤️<br><br>
+      Not just this year, but I promise the upcoming years will be even more beautiful.<br>
+      I’ll cook for you every Valentine…<br>
+      and whenever you want, I’ll make your day like a Valentine.
+    </h2>
+    <button class="yes" onclick="celebrate()">YES</button>
+    <button class="no" onclick="moveNo(this)">NO</button>
+  </section>
+
+  <!-- PAGE 6: Photo Slider & Message -->
+  <section id="page6">
+    <h1>I love you, SONAAAAAA ❤️</h1>
+    <div class="slider">
+      <div class="slides">
+        <img src="photos/1.jpg">
+        <img src="photos/2.jpg">
+        <img src="photos/3.jpg">
+        <img src="photos/4.jpg">
+      </div>
+    </div>
+    <p style="font-size:22px; margin-top:20px">
+      Main aapke liye kuch banaunga,<br>
+      apne haathon se khilaunga,<br>
+      aur har din ko Valentine bana dunga.
+    </p>
+  </section>
+
+<script>
+  let current = 1;
+  let noCount = 0;
+
+  const music = document.getElementById('music');
+
+  // Start music and first page on any interaction
+  function startFirstPage() {
+    if(current === 1) nextPage();
+    music.play().catch(()=>{});
+    document.removeEventListener('click', startFirstPage);
+    document.removeEventListener('touchstart', startFirstPage);
+  }
+  document.addEventListener('click', startFirstPage);
+  document.addEventListener('touchstart', startFirstPage);
+
+  // Questions
+  const questions = [
+    { text:'Choose your favorite pastry 💕', options:['Butterscotch','Chocolate','Vanilla','Red Velvet'] },
+    { text:'Choose your favorite chocolate 🍫', options:['KitKat','Dairy Milk Silk','Dairy Milk','Milky Bar'] },
+    { text:'Choose your favorite flower 🌸', options:['Rose','Sunflower','Tulip','Jasmine'] },
+    { text:'Choose your favorite food 😋', options:['White Sauce Pasta','Dosa','Momos','Chole Bhature'] }
+  ];
+  let qIndex = 0;
+
+  function nextPage() {
+    document.getElementById(`page${current}`).classList.remove('active');
+    current++;
+    document.getElementById(`page${current}`).classList.add('active');
+
+    if(current===3) loadQuestion();
+    if(current===4) setTimeout(nextPage,5000); // auto-move after 5s
+  }
+
+  function moveNo(btn){
+    noCount++;
+    const msg = document.getElementById('msg');
+    if(noCount===1) msg.innerText='Are you sure?';
+    else if(noCount===2) msg.innerText='Please 🥺';
+    else {
+      btn.style.position='absolute';
+      btn.style.left=Math.random()*80+'vw';
+      btn.style.top=Math.random()*80+'vh';
+    }
+  }
+
+  function loadQuestion(){
+    const q=questions[qIndex];
+    document.getElementById('qText').innerText=q.text;
+    const optDiv=document.getElementById('options');
+    optDiv.innerHTML='';
+    q.options.forEach(opt=>{
+      const btn=document.createElement('button');
+      btn.innerText=opt;
+      btn.onclick=nextQuestion;
+      optDiv.appendChild(btn);
+    });
+    document.getElementById('progress').innerText=`${qIndex+1} / ${questions.length}`;
+  }
+
+  function nextQuestion(){
+    spawnFloats();
+    qIndex++;
+    if(qIndex<questions.length) setTimeout(loadQuestion,800);
+    else setTimeout(nextPage,1200);
+  }
+
+  function celebrate(){
+    nextPage();
+    spawnFloats(true);
+    fireworkExplosion();
+  }
+
+  // Floating hearts
+  function spawnFloats(big=false){
+    for(let i=0;i<(big?60:20);i++){
+      const f=document.createElement('div');
+      f.className='float';
+      f.innerText=Math.random()>0.5?'❤️':'🌸';
+      f.style.left=Math.random()*100+'vw';
+      f.style.fontSize=Math.random()*30+20+'px';
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),8000);
+    }
+  }
+
+  // Fireworks hearts
+  function fireworkExplosion(){
+    for(let i=0;i<120;i++){
+      const heart=document.createElement('div');
+      heart.innerText='💖';
+      heart.style.position='absolute';
+      heart.style.left='50%';
+      heart.style.top='50%';
+      heart.style.fontSize=Math.random()*24+16+'px';
+      const angle=Math.random()*2*Math.PI;
+      const dist=Math.random()*600;
+      heart.animate([
+        {transform:'translate(0,0)',opacity:1},
+        {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`,opacity:0}
+      ],{duration:3000,easing:'ease-out'});
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),3000);
+    }
+  }
+
+  // Swipe gestures
+  let startX=0;
+  document.addEventListener('touchstart', e=> startX=e.touches[0].screenX);
+  document.addEventListener('touchend', e=>{
+    if(startX-e.changedTouches[0].screenX>50 && current<6) nextPage();
+  });
+</script>
+
+</body>
+</html>
